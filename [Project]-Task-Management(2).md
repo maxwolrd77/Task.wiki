@@ -23,7 +23,7 @@ class User(AbstractUser):
 ```
 
 - AbstractUser is an abstract base class in Django used to extend the default user model. The User model extends Django's default AbstractUser model and defines the relationship between users and teams.
-
+    ```
     - User class: This class extends the AbstractUser model and defines the username and team fields.
 
     - team field: This field is a ForeignKey that represents the relationship between a user and a team. It establishes a relationship with the Team model and is configured with the on_delete=models.SET_NULL option, meaning that if a user is not part of a team, it will be set to null.
@@ -31,7 +31,7 @@ class User(AbstractUser):
      - REQUIRED_FIELDS: This variable defines a list of fields that are required when creating a user. In this case, it's empty, so only the default fields (username, password, email) are required. You can use this variable to specify additional fields required for user creation and management.
 
      - str method: This method is used to represent a user object as a string. Here, it is configured to return the user's username.
-
+    ```
 - The on_delete option is one of the options used when defining relationship fields like ForeignKey, OneToOneField, and ManyToManyField in Django models. This option specifies how the system should behave when the related object (associated model) is deleted.
 
 - The on_delete option can have one of the following values:
