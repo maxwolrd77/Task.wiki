@@ -1,3 +1,54 @@
+
+
+```
+# accounts / models.py
+from django.contrib.auth.models import AbstractUser
+from django.db import models
+from task.models import Team
+
+class User(AbstractUser):
+    """
+    사용자 모델
+    사용자(User)와 팀(Team) 간의 관계를 정의합니다.
+    """
+    username = models.CharField(max_length=30, unique=True, verbose_name="아이디")
+    team = models.ForeignKey(
+        Team, on_delete=models.SET_NULL, null=True, blank=True, verbose_name="팀명"
+    )
+
+    REQUIRED_FIELDS = []
+
+    def __str__(self):
+        return self.username
+```
+
+AbstractUser is an abstract base class in Django used to extend the default user model. The User model extends Django's default AbstractUser model and defines the relationship between users and teams.
+
+User class: This class extends the AbstractUser model and defines the username and team fields.
+
+team field: This field is a ForeignKey that represents the relationship between a user and a team. It establishes a relationship with the Team model and is configured with the on_delete=models.SET_NULL option, meaning that if a user is not part of a team, it will be set to null.
+
+REQUIRED_FIELDS: This variable defines a list of fields that are required when creating a user. In this case, it's empty, so only the default fields (username, password, email) are required. You can use this variable to specify additional fields required for user creation and management.
+
+str method: This method is used to represent a user object as a string. Here, it is configured to return the user's username.
+
+The on_delete option is one of the options used when defining relationship fields like ForeignKey, OneToOneField, and ManyToManyField in Django models. This option specifies how the system should behave when the related object (associated model) is deleted.
+
+The on_delete option can have one of the following values:
+
+models.CASCADE: If the related object is deleted, all associated objects are also deleted. For example, if there is a relationship between users and posts, when a user is deleted, all their associated posts will be deleted as well.
+
+models.PROTECT: Prevents the deletion of the related object, protecting it from being deleted. For example, if users are related to profiles, using PROTECT prevents the deletion of a user if there is a related profile.
+
+models.SET_NULL: If the related object is deleted, the field in the related object's model is set to null. This option requires that the field allows null values. For instance, if users are related to profiles, when a user is deleted, the user field in the profile can be set to null.
+
+models.SET_DEFAULT: If the related object is deleted, the field in the related object's model is set to its default value. This option requires that the field has a default value defined.
+
+models.SET(): If the related object is deleted, the field in the related object's model is set to a specified value. You can define the value to be set using a custom function or model method.
+
+models.DO_NOTHING: Does not perform any action. When the related object is deleted, no action is taken. This option should be used with caution, as it requires direct management of data integrity.
+
+
 ```
 import datetime
 from django.db import models
