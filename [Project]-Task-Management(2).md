@@ -209,12 +209,13 @@ class SubTask(models.Model):
         - save method: A method called when saving a task object, performs additional actions.
 
 - SubTask Model:
-        - team field: Defines the relationship with the team to which the subtask belongs.
-        - task field: Defines the relationship with the parent Task.
-        - title field: A field that stores the subtask title.
-        - is_complete field: A field that indicates whether the subtask is complete.
-        - completed_date field: A field that stores the completion date of the subtask, optional.
-        - created_at field: A field that stores the creation date of the subtask, automatically generated.
-        - modified_at field: A field that stores the modification date of the subtask, automatically generated.
-        - __str__ method: A method that represents a subtask object as a string.
-        - save method: A method called when saving a subtask object, performs additional actions.
+
+        `- team field: Defines the relationship with the team to which the subtask belongs.`
+        `- task field: Defines the relationship with the parent Task.`
+        `- title field: A field that stores the subtask title.`
+        `- is_complete field: A field that indicates whether the subtask is complete.`
+        `- completed_date field: A field that stores the completion date of the subtask, optional.`
+        `- created_at field: A field that stores the creation date of the subtask, automatically generated.`
+        `- modified_at field: A field that stores the modification date of the subtask, automatically generated.`
+        `- __str__ method: A method that represents a subtask object as a string.`
+        `- save method: A method called when saving a subtask object, performs additional actions.`
