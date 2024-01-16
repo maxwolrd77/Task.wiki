@@ -8,8 +8,8 @@ from task.models import Team
 
 class User(AbstractUser):
     """
-    사용자 모델
-    사용자(User)와 팀(Team) 간의 관계를 정의합니다.
+    User Model
+    Define relations between User and Team
     """
     username = models.CharField(max_length=30, unique=True, verbose_name="아이디")
     team = models.ForeignKey(
@@ -190,36 +190,31 @@ class SubTask(models.Model):
 
 - Team Model:
 
-name field: A field that stores the team name.
-__str__ method: A method that represents a team object as a string.
-create_default_teams Function:
-
-A function that acts as a post-migrate signal receiver and creates initial team data when the app's name is 'task.'
+       - name field: A field that stores the team name.
+       - __str__ method: A method that represents a team object as a string.
+       - create_default_teams Function:
+       - A function that acts as a post-migrate signal receiver and creates initial team data when the app's name is 'task.'
 
 - Task Model:
 
-- create_user field: Defines the relationship with the user who created the task.
-- team field: Defines the relationship with the team to which the task belongs.
-- title field: A field that stores the task title.
-- content field: A field that stores the task content.
-- is_complete field: A field that indicates whether the task is complete.
-- completed_date field: A field that stores the completion date of the task, optional.
-- created_at field: A field that stores the creation date of the task, automatically generated.
-- modified_at field: A field that stores the modification date of the task, automatically generated.
-- __str__ method: A method that represents a task object as a string.
-save method: A method called when saving a task object, performs additional actions.
+        - create_user field: Defines the relationship with the user who created the task.
+        - team field: Defines the relationship with the team to which the task belongs.
+        - title field: A field that stores the task title.
+        - content field: A field that stores the task content.
+        - is_complete field: A field that indicates whether the task is complete.
+        - completed_date field: A field that stores the completion date of the task, optional.
+        - created_at field: A field that stores the creation date of the task, automatically generated.
+        - modified_at field: A field that stores the modification date of the task, automatically generated.
+        - __str__ method: A method that represents a task object as a string.
+        - save method: A method called when saving a task object, performs additional actions.
 
 - SubTask Model:
-- team field: Defines the relationship with the team to which the subtask belongs.
-- task field: Defines the relationship with the parent Task.
-- title field: A field that stores the subtask title.
-- is_complete field: A field that indicates whether the subtask is complete.
-- completed_date field: A field that stores the completion date of the subtask, optional.
-- created_at field: A field that stores the creation date of the subtask, automatically generated.
-- modified_at field: A field that stores the modification date of the subtask, automatically generated.
-- __str__ method: A method that represents a subtask object as a string.
-- save method: A method called when saving a subtask object, performs additional actions.
-
-
-
-
+       - team field: Defines the relationship with the team to which the subtask belongs.
+       - task field: Defines the relationship with the parent Task.
+       - title field: A field that stores the subtask title.
+       - is_complete field: A field that indicates whether the subtask is complete.
+       - completed_date field: A field that stores the completion date of the subtask, optional.
+       - created_at field: A field that stores the creation date of the subtask, automatically generated.
+       - modified_at field: A field that stores the modification date of the subtask, automatically generated.
+       - __str__ method: A method that represents a subtask object as a string.
+       - save method: A method called when saving a subtask object, performs additional actions.
